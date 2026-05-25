@@ -133,7 +133,7 @@ export default function CustomCursor() {
             y: isHovering ? -20 : -7,
             opacity: isVisible ? 1 : 0,
             backgroundColor: isHovering
-              ? "transparent"
+              ? "hsl(345 55% 62% / 0)"
               : "hsl(345 55% 62%)",
             border: isHovering
               ? "1.5px solid hsl(345 55% 62%)"
