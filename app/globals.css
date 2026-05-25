@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Color Palette ── */
+  --color-primary-blush: hsl(350 40% 94%);
+  --color-accent-rose: hsl(345 55% 62%);
+  --color-accent-rose-deep: hsl(345 60% 48%);
+  --color-dark-charcoal: hsl(220 15% 12%);
+  --color-creamy-white: hsl(40 30% 97%);
+  --color-soft-gray: hsl(220 10% 88%);
+  --color-warm-taupe: hsl(30 15% 82%);
+
+  /* ── Typography ── */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* ── Spacing ── */
+  --spacing-section: 7rem;
+
+  /* ── Border Radius ── */
+  --radius-card: 1.5rem;
+  --radius-btn: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-rose: 0 8px 40px -8px hsl(345 55% 62% / 0.4);
+  --shadow-card: 0 4px 32px -4px hsl(220 15% 12% / 0.08);
+  --shadow-card-hover: 0 20px 60px -12px hsl(220 15% 12% / 0.16);
+
+  /* ── Animations ── */
+  --ease-premium: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Keyframe animations ── */
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-rose: pulse-rose 2s ease-in-out infinite;
+  --animate-cursor-glow: cursor-glow 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-rose {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(345 55% 62% / 0.4); }
+  50% { box-shadow: 0 0 0 16px hsl(345 55% 62% / 0); }
+}
+
+@keyframes cursor-glow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes draw-check {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes metallic-shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Base Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-creamy-white);
+  color: var(--color-dark-charcoal);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Hide default cursor on interactive elements */
+a, button, [role="button"], label, input, textarea, select {
+  cursor: none;
+}
+
+/* ── Custom Cursor ── */
+#custom-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: normal;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* ── Utility Classes ── */
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+
+.text-gradient-rose {
+  background: linear-gradient(135deg, var(--color-accent-rose) 0%, hsl(345 70% 75%) 50%, var(--color-accent-rose) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+.shimmer-btn {
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-rose) 0%,
+    hsl(345 65% 70%) 25%,
+    var(--color-accent-rose-deep) 50%,
+    hsl(345 65% 70%) 75%,
+    var(--color-accent-rose) 100%
+  );
+  background-size: 200% auto;
+  animation: var(--animate-shimmer);
+}
+
+.metallic-badge {
+  background: linear-gradient(
+    90deg,
+    hsl(345 30% 75%) 0%,
+    hsl(345 10% 90%) 25%,
+    hsl(345 30% 78%) 50%,
+    hsl(345 10% 90%) 75%,
+    hsl(345 30% 75%) 100%
+  );
+  background-size: 200% auto;
+  transition: background-position 0.6s ease;
+}
+
+.metallic-badge:hover {
+  animation: metallic-shine 1.5s linear infinite;
+}
+
+.glass-card {
+  background: hsl(0 0% 100% / 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(0 0% 100% / 0.3);
+}
+
+.section-padding {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+
+/* ── SVG Check Animation ── */
+.check-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw-check 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+/* ── Scroll Reveal ── */
+.reveal-text {
+  overflow: hidden;
+}
+
+.reveal-text .line {
+  display: block;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+/* ── Section Divider ── */
+.divider-rose {
+  width: 3rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-rose), transparent);
+  margin: 1.5rem auto;
+}
+
+/* ── Floating Label ── */
+.floating-label-group {
+  position: relative;
+}
+
+.floating-label-group input,
+.floating-label-group textarea,
+.floating-label-group select {
+  width: 100%;
+  padding: 1.25rem 1rem 0.5rem;
+  border: 1.5px solid var(--color-warm-taupe);
+  border-radius: 0.75rem;
+  background: hsl(0 0% 100% / 0.8);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--color-dark-charcoal);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  appearance: none;
+  cursor: none;
+}
+
+.floating-label-group input:focus,
+.floating-label-group textarea:focus,
+.floating-label-group select:focus {
+  border-color: var(--color-accent-rose);
+  box-shadow: 0 0 0 3px hsl(345 55% 62% / 0.12);
+}
+
+.floating-label-group label {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9375rem;
+  color: hsl(220 10% 55%);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.floating-label-group textarea ~ label {
+  top: 1.25rem;
+  transform: none;
+}
+
+.floating-label-group input:focus ~ label,
+.floating-label-group input:not(:placeholder-shown) ~ label,
+.floating-label-group textarea:focus ~ label,
+.floating-label-group textarea:not(:placeholder-shown) ~ label,
+.floating-label-group select:focus ~ label,
+.floating-label-group select:not([value=""]) ~ label {
+  top: 0.4rem;
+  transform: none;
+  font-size: 0.72rem;
+  color: var(--color-accent-rose);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.error-msg {
+  font-size: 0.78rem;
+  color: hsl(0 60% 55%);
+  margin-top: 0.35rem;
+  padding-left: 1rem;
+  font-family: var(--font-body);
+}
